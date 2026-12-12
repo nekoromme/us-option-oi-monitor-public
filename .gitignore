@@ -1,0 +1,11 @@
+.env*
+*.pem
+*.key
+*.log
+*.json
+!config.json
+__pycache__/
+.venv/
+data/*
+!data/timing.json
+!data/polls.csv

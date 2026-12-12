@@ -1,0 +1,42 @@
+name: OI timing study
+on:
+  push:
+    branches: [main]
+    paths: ['*.py', 'config.json', '.github/workflows/oi_monitor.yml']
+  workflow_dispatch:
+  schedule:
+    - cron: '3 * 12-19 12 *'
+      timezone: Asia/Tokyo
+    - cron: '13,23,33,43,53 6-22 15-19 12 *'
+      timezone: Asia/Tokyo
+permissions:
+  contents: write
+concurrency:
+  group: timing-main
+  cancel-in-progress: false
+jobs:
+  observe:
+    if: github.ref == 'refs/heads/main' && github.repository == 'nekoromme/us-option-oi-monitor-public'
+    runs-on: ubuntu-latest
+    timeout-minutes: 9
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - run: python3 -m unittest -b
+      - name: Compare OCC fingerprints and publish only timing results
+        run: |
+          set -euo pipefail
+          rc=0
+          python3 timing.py || rc=$?
+          if [[ "$rc" != 0 && "$rc" != 2 ]]; then exit "$rc"; fi
+          if [[ -f REPORT.md ]]; then
+            git add -- REPORT.md data/timing.json data/polls.csv
+            if ! git diff --cached --quiet; then
+              git config user.name 'github-actions[bot]'
+              git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+              git commit -m 'Record OI observation window (JST)'
+              git push origin HEAD:main
+            fi
+          fi
+          exit "$rc"

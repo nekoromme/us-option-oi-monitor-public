@@ -1,0 +1,89 @@
+{
+  "categories": {
+    "半導体コア": [
+      "NVDA",
+      "AVGO",
+      "MU",
+      "SNDK",
+      "TSM",
+      "AMD",
+      "INTC",
+      "QCOM",
+      "ARM",
+      "MRVL"
+    ],
+    "半導体製造装置・周辺": [
+      "ASML",
+      "AMAT",
+      "LRCX",
+      "KLAC",
+      "CRDO",
+      "ALAB",
+      "VRT"
+    ],
+    "半導体ETF": [
+      "SMH",
+      "SOXX",
+      "SOXL",
+      "SOXS"
+    ],
+    "ネオクラ・AI・ハイテク": [
+      "NBIS",
+      "CRWV",
+      "IREN",
+      "PLTR",
+      "SMCI",
+      "ORCL",
+      "MSFT",
+      "META",
+      "GOOGL",
+      "AMZN",
+      "TSLA"
+    ],
+    "指数・信用・金利・地域": [
+      "QQQ",
+      "SPY",
+      "IWM",
+      "HYG",
+      "TLT",
+      "VXX",
+      "XLV",
+      "EWY"
+    ]
+  },
+  "put_watch": {
+    "tickers": [
+      "SOXL",
+      "SOXX",
+      "SOXS",
+      "SMH",
+      "QQQ",
+      "NVDA",
+      "MU",
+      "SNDK",
+      "AVGO",
+      "NBIS"
+    ],
+    "min_itm_pct": 10,
+    "min_dollars": 1500000,
+    "fallback_dollars": 10000000,
+    "per_symbol": 2,
+    "daily_cap": 8,
+    "start_et": "14:00"
+  },
+  "max_expirations": 4,
+  "max_days_to_expiry": 60,
+  "default_thresholds": {
+    "min_prev_oi": 1500,
+    "min_drop_contracts": 750,
+    "min_drop_pct": 30.0
+  },
+  "ticker_overrides": {},
+  "alert_on_surge": false,
+  "surge_thresholds": {
+    "min_add_contracts": 3000,
+    "min_add_pct": 50.0
+  },
+  "notify_when_empty": false,
+  "max_alerts_per_ticker": 5
+}
